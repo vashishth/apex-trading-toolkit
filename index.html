@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Apex Trading Toolkit</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#18263a;--line:#293950;--text:#edf3fb;--muted:#9aabc0;--accent:#65d6ad;--blue:#81b7ff;--red:#ff8f8f;--amber:#f5c66d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101d30 55%,#0b1220);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:30px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#65d6ad,#4d9ee8);display:grid;place-items:center;color:#07151a;font-weight:900;font-size:20px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.top h1{font-size:20px;margin:0}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{padding:28px 0 22px}.hero h2{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:8px 0 12px}.hero p{max-width:690px;color:var(--muted);margin:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}.tile{background:linear-gradient(155deg,#17263a,#111d2d);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;color:inherit;cursor:pointer;transition:.18s;min-height:190px}.tile:hover{transform:translateY(-3px);border-color:#5b9d91}.num{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em}.tile h3{font-size:20px;margin:12px 0 7px}.tile p{color:var(--muted);margin:0;font-size:14px}.arrow{display:block;color:var(--blue);margin-top:20px;font-size:13px;font-weight:700}
+.panel{background:#111d2d;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px}.hidden{display:none!important}.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.panel h2{margin:0;font-size:25px}.panelhead p{margin:5px 0 0;color:var(--muted)}button{font:inherit}.btn{border:1px solid var(--line);background:#1a2a40;color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:650}.btn.primary{background:var(--accent);color:#082018;border-color:var(--accent)}.btn:hover{filter:brightness(1.08)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0b1524;border:1px solid #31445d;border-radius:9px;color:var(--text);padding:11px 12px;font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:var(--accent)}.field small{display:block;color:#7f92a9;font-size:11px;margin-top:5px}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.metric{background:#18283d;border:1px solid #2b4059;border-radius:13px;padding:15px}.metric span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;font-size:23px;margin-top:5px;letter-spacing:-.02em}.metric em{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-top:3px}.good{color:var(--accent)!important}.bad{color:var(--red)!important}.warn{color:var(--amber)!important}.note{background:#17283b;border-left:3px solid var(--blue);padding:12px 14px;border-radius:7px;color:#bdcce0;font-size:13px;margin-top:18px}.status{padding:12px 14px;border-radius:9px;background:#17283b;margin-top:14px;font-weight:650}.status.good{border:1px solid #2d6d5c}.status.bad{border:1px solid #764747}.subhead{font-size:15px;margin:22px 0 10px}.back{margin-bottom:16px}.footer{margin-top:30px;color:#71849b;font-size:12px;text-align:center}.rulelist{color:var(--muted);font-size:13px;padding-left:18px}.rulelist li{margin:5px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.tile{min-height:unset}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.resultgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.wrap{padding:20px 14px 45px}.fields,.resultgrid{grid-template-columns:1fr}.panel{padding:17px}.panelhead{flex-direction:column}.top{align-items:flex-start}.tag{display:none}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">A</div><div><div class="eyebrow">Trading tools</div><h1>Apex Trading Toolkit</h1></div></div><div class="tag">50K EOD · Tradovate · MNQ</div></header>
+<section id="home"><div class="hero"><div class="eyebrow">Plan with numbers, trade with discipline</div><h2>Your Apex PA planning desk.</h2><p>Three practical calculators for MNQ risk, payout eligibility and daily profit planning. Every visit starts with clean inputs and sensible 50K defaults.</p></div>
+<div class="grid">
+<button class="tile" data-open="trade"><span class="num">01 / POSITION MATH</span><h3>MNQ Trade Calculator</h3><p>Estimate gross risk, reward and target price movement from contracts, stop size and R:R.</p><span class="arrow">Open calculator →</span></button>
+<button class="tile" data-open="payout"><span class="num">02 / PA PAYOUTS</span><h3>Payout & Consistency</h3><p>Track payout-cycle progress, qualifying days, largest profitable day and the EOD drawdown threshold.</p><span class="arrow">Open calculator →</span></button>
+<button class="tile" data-open="planner"><span class="num">03 / DAILY PLAN</span><h3>Maximum Profit Planner</h3><p>Model several trades on one day and see how the day's combined result affects consistency.</p><span class="arrow">Open calculator →</span></button>
+</div>
+<div class="note">No information is saved. Inputs reset to defaults when the page is refreshed or reopened. Calculations run locally in your browser.</div>
+</section>
+<section id="trade" class="panel hidden"><button class="btn back" data-home>← All calculators</button><div class="panelhead"><div><h2>MNQ Trade Calculator</h2><p>Gross P&amp;L estimate before commissions, fees and slippage.</p></div><button class="btn" data-reset="trade">Reset defaults</button></div>
+<div class="fields">
+<div class="field"><label>MNQ contracts</label><input id="tContracts" type="number" min="1" step="1" value="3"></div>
+<div class="field"><label>Stop loss (index points)</label><input id="tStop" type="number" min=".25" step=".25" value="40"></div>
+<div class="field"><label>Risk : Reward</label><select id="tRR"><option value="2">1 : 2</option><option value="3">1 : 3</option><option value="4">1 : 4</option><option value="1.5">1 : 1.5</option><option value="1">1 : 1</option></select></div>
+<div class="field"><label>MNQ value per point / contract ($)</label><input id="tValue" type="number" min=".01" step=".01" value="2"></div>
+<div class="field"><label>Entry price (optional)</label><input id="tEntry" type="number" step=".25" placeholder="e.g. 21500"></div>
+<div class="field"><label>Direction</label><select id="tDirection"><option value="long">Long</option><option value="short">Short</option></select></div>
+</div><div class="resultgrid" id="tradeResults"></div><div class="note">For 3 MNQ, each index point is $6 gross. A 40-point stop is $240 gross risk; a 2R target is $480 gross reward. Actual fills, commissions and slippage change realized P&amp;L.</div></section>
+<section id="payout" class="panel hidden"><button class="btn back" data-home>← All calculators</button><div class="panelhead"><div><h2>PA Payout & Consistency</h2><p>50K EOD Performance Account planning dashboard.</p></div><button class="btn" data-reset="payout">Reset defaults</button></div>
+<div class="fields">
+<div class="field"><label>Current PA balance ($)</label><input id="pBalance" type="number" value="50000" step="1"></div>
+<div class="field"><label>Cycle starting balance ($)</label><input id="pStart" type="number" value="50000" step="1"><small>Set this to balance immediately after the last approved payout; for first cycle use $50,000.</small></div>
+<div class="field"><label>Payout number</label><select id="pCycle"><option value="1">1st payout</option><option value="2">2nd payout</option><option value="3">3rd payout</option><option value="4">4th payout</option><option value="5">5th payout</option><option value="6">6th payout</option></select></div>
+<div class="field"><label>Highest profitable day ($)</label><input id="pBest" type="number" value="0" step=".01"><small>Enter the net result of your best profitable trading day, not your best single trade.</small></div>
+<div class="field"><label>Qualifying days completed</label><input id="pDays" type="number" min="0" max="5" value="0" step="1"></div>
+<div class="field"><label>Highest EOD closing balance ($)</label><input id="pHigh" type="number" value="50000" step="1"><small>Use the highest end-of-day close, not an intraday peak.</small></div>
+</div><div class="resultgrid" id="payoutResults"></div><div id="payoutStatus" class="status"></div>
+<h3 class="subhead">50K EOD payout schedule (official published caps)</h3><div class="resultgrid" id="schedule"></div>
+<div class="note">Current official EOD 50K payout requirements shown here: 5 qualifying trading days with at least $250 net profit each; $52,100 safety net; $52,600 minimum balance to request a minimum $500 payout; six payout maximum. Consistency must be strictly below 50%. Confirm your live dashboard before requesting a payout. Fees, adjustments and firm rule changes can affect eligibility.</div>
+</section>
+<section id="planner" class="panel hidden"><button class="btn back" data-home>← All calculators</button><div class="panelhead"><div><h2>Maximum Profit Planner</h2><p>Project one trading day's combined profit against your payout-cycle target.</p></div><button class="btn" data-reset="planner">Reset defaults</button></div>
+<div class="fields">
+<div class="field"><label>Current PA balance ($)</label><input id="mBalance" type="number" value="50200" step=".01"></div>
+<div class="field"><label>Cycle starting balance ($)</label><input id="mStart" type="number" value="50000" step=".01"></div>
+<div class="field"><label>Target balance for payout plan ($)</label><input id="mTarget" type="number" value="53600" step=".01"><small>For first 50K payout cap of $1,500, the safety-net-based target is $53,600.</small></div>
+<div class="field"><label>Existing best profitable day ($)</label><input id="mBest" type="number" value="1100" step=".01"></div>
+<div class="field"><label>Planned profit per winning trade ($)</label><input id="mPerTrade" type="number" value="1200" step=".01"></div>
+<div class="field"><label>Winning trades planned today</label><input id="mTrades" type="number" min="0" step="1" value="1"></div>
+<div class="field"><label>Other same-day net P&amp;L ($)</label><input id="mOther" type="number" value="0" step=".01"><small>Include other trades, fees and losses for today's net result.</small></div>
+</div><div class="resultgrid" id="plannerResults"></div><div id="plannerStatus" class="status"></div><div class="note">The 50% test uses the largest profitable trading day's net result divided by total net profit since the last approved payout (or PA start). Trades on the same day aggregate into one day. A large day does not fail the PA; it can delay payout eligibility until enough additional net profit is earned.</div></section>
+<footer class="footer">Independent planning aid · Not affiliated with Apex Trader Funding · Always verify current rules in your Apex dashboard.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), money=n=>Number.isFinite(n)?n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}):'—', num=id=>Number($(id).value)||0;
+const caps=[1500,1500,2000,2500,2500,3000];
+function metric(label,value,sub='',cls=''){return '<div class="metric"><span>'+label+'</span><strong class="'+cls+'">'+value+'</strong><em>'+sub+'</em></div>'}
+function show(id){['home','trade','payout','planner'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open)));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('home')));
+function tradeCalc(){let c=num('tContracts'),s=num('tStop'),rr=num('tRR'),v=num('tValue'),e=num('tEntry'),d=$('tDirection').value, risk=c*s*v, reward=risk*rr, move=s*rr, target=e?(d==='long'?e+move:e-move):null;
+$('tradeResults').innerHTML=metric('Gross risk',money(risk),c+' contracts × '+s+' points × '+money(v)) + metric('Target reward',money(reward),rr+'R gross target','good')+metric('Target move',move.toFixed(2)+' pts','From entry to target')+metric('Value per point',money(c*v),'Combined position')+metric('Stop distance',s.toFixed(2)+' pts','Entry to stop')+metric('Target price',target===null?'Enter entry':target.toFixed(2),d+' target price')}
+function payoutCalc(){let b=num('pBalance'),start=num('pStart'),cycle=Math.max(1,Math.min(6,num('pCycle'))),best=num('pBest'),days=Math.max(0,Math.min(5,num('pDays'))),high=num('pHigh'),cap=caps[cycle-1],profit=b-start,ratio=profit>0?best/profit*100:null,safety=52100,minBalance=52600,target=safety+cap,threshold=Math.max(48000,Math.min(50100,high-2000));
+$('payoutResults').innerHTML=metric('Cycle net profit',money(profit),'Current balance − cycle start',profit>=0?'good':'bad')+metric('Consistency',ratio===null?'N/A':ratio.toFixed(2)+'%','Must be strictly below 50%',ratio!==null&&ratio<50?'good':'bad')+metric('Payout cap',money(cap),'Payout #'+cycle)+metric('Balance for full cap',money(target),'Safety net + this payout cap')+metric('Qualifying days',days+'/5','At least $250 net on each day',days>=5?'good':'warn')+metric('EOD threshold estimate',money(threshold),'Based on highest EOD close '+money(high));
+let ready=b>=target&&days>=5&&ratio!==null&&ratio<50;
+let eligible=b>=minBalance&&days>=5&&ratio!==null&&ratio<50;
+$('payoutStatus').className='status '+(ready?'good':eligible?'good':'warn');
+$('payoutStatus').textContent=ready?'Planning checks pass for the full published payout cap, subject to all other Apex requirements.':eligible?'Minimum payout eligibility indicators look met, but balance is below the full payout-cap target or other requirements may apply.':'Not yet at the full-cap planning target or one or more displayed payout checks remain unmet.';
+$('schedule').innerHTML=caps.map((x,i)=>metric('Payout '+(i+1),money(x),'50K EOD maximum')).join('')+metric('Total six caps',money(caps.reduce((a,x)=>a+x,0)),'Per PA across six payouts');
+}
+function plannerCalc(){let b=num('mBalance'),s=num('mStart'),t=num('mTarget'),best=num('mBest'),pt=num('mPerTrade'),tr=Math.max(0,num('mTrades')),other=num('mOther'),today=pt*tr+other,projected=b+today,net=projected-s,dayBest=Math.max(best,Math.max(0,today)),pct=net>0?dayBest/net*100:null,neededForConsistency=dayBest*2,additional=Math.max(0,neededForConsistency-(b-s)),targetNet=t-s,dayLimit=targetNet>0?targetNet/2:0,perTradeLimit=tr>0?(dayLimit-other)/tr:null;
+$('plannerResults').innerHTML=metric('Today projected net',money(today),tr+' winning trades + other same-day P&L',today>=0?'good':'bad')+metric('Projected balance',money(projected),'Current balance + today')+metric('Projected cycle net',money(net),'Projected balance − cycle start')+metric('Projected consistency',pct===null?'N/A':pct.toFixed(2)+'%','Must be below 50%',pct!==null&&pct<50?'good':'bad')+metric('Best projected day',money(dayBest),'Higher of existing best day and today')+metric('Extra net profit needed',money(additional),'To bring consistency below 50% at current best day');
+let stext;if(targetNet<=0)stext='Your target balance must be above the cycle starting balance to calculate a 50% day budget.';
+else if(best>=targetNet/2)stext='Your existing best day is already 50% or more of the target-cycle profit. You will need to raise the final cycle profit above the target or revise the payout target.';
+else if(perTradeLimit===null)stext='Enter the number of winning trades planned today to estimate a per-trade budget.';
+else stext='At the stated payout target, the combined net result of any single day must stay below '+money(dayLimit)+'. With '+tr+' planned winning trade(s), the indicative per-trade ceiling is below '+money(perTradeLimit)+', assuming other same-day P&L is included. This is a planning guide, not a trading instruction.';
+$('plannerStatus').className='status '+(pct!==null&&pct<50?'good':'warn');$('plannerStatus').textContent=stext;
+}
+const defaults={trade:{tContracts:3,tStop:40,tRR:2,tValue:2,tEntry:'',tDirection:'long'},payout:{pBalance:50000,pStart:50000,pCycle:1,pBest:0,pDays:0,pHigh:50000},planner:{mBalance:50200,mStart:50000,mTarget:53600,mBest:1100,mPerTrade:1200,mTrades:1,mOther:0}};
+function reset(which){Object.entries(defaults[which]).forEach(([id,v])=>$(id).value=v);calculate()}
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>reset(b.dataset.reset)));
+function calculate(){tradeCalc();payoutCalc();plannerCalc()}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calculate));calculate();
+</script></body></html>
